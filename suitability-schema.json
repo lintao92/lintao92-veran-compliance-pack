@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Suitability profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "age": {
+      "type": "number",
+      "minimum": 0
+    },
+    "annual_income": {
+      "type": "number",
+      "minimum": 0
+    },
+    "annual_premium": {
+      "type": "number",
+      "minimum": 0
+    },
+    "monthly_expense": {
+      "type": "number",
+      "minimum": 0
+    },
+    "liquid_assets": {
+      "type": "number",
+      "minimum": 0
+    },
+    "existing_coverage": {
+      "type": "number",
+      "minimum": 0
+    },
+    "target_coverage": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "x-rules": {
+    "premium_to_income": {
+      "fits": "<=0.10",
+      "caution": "<=0.20",
+      "does-not-fit": ">0.20"
+    },
+    "runway_months": "liquid_assets/monthly_expense",
+    "coverage_gap": "max(0,target-existing)"
+  }
+}

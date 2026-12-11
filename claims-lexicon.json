@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "note": "Patterns are regex sources; scan.mjs compiles them. Extend per jurisdiction with legal review.",
+  "patterns": [
+    {
+      "label": "保证收益",
+      "pattern": "保证(收益|年化|回报|赚钱)",
+      "rewrite": "收益不确定，历史表现不代表未来"
+    },
+    {
+      "label": "稳赚",
+      "pattern": "稳赚不赔|稳赚",
+      "rewrite": "可能亏损"
+    },
+    {
+      "label": "保本",
+      "pattern": "保本保息|保本",
+      "rewrite": "本金可能损失（除合同明示保证外）"
+    },
+    {
+      "label": "零风险",
+      "pattern": "零风险|无风险",
+      "rewrite": "存在风险"
+    },
+    {
+      "label": "100%",
+      "pattern": "100%|百分之百",
+      "rewrite": "不能绝对保证"
+    },
+    {
+      "label": "guaranteed return",
+      "pattern": "guaranteed return|guarantees? \\d",
+      "flags": "i",
+      "rewrite": "returns are not guaranteed"
+    },
+    {
+      "label": "risk-free",
+      "pattern": "risk[- ]free",
+      "flags": "i",
+      "rewrite": "involves risk"
+    },
+    {
+      "label": "can't lose",
+      "pattern": "can't lose|cannot lose",
+      "flags": "i",
+      "rewrite": "loss is possible"
+    }
+  ]
+}
